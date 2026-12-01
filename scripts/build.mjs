@@ -2,7 +2,8 @@ import { readdir, readFile, writeFile, mkdir, cp, rm, access } from 'node:fs/pro
 import { join, dirname } from 'node:path';
 import { fileURLToPath } from 'node:url';
 import { parseFrontmatter, renderMarkdown, slugify } from '../src/markdown.mjs';
-import { page } from '../src/layout.mjs';
+import { createHash } from 'node:crypto';
+import { page, assets } from '../src/layout.mjs';
 import { homePage, appPage, teamPage, docsPage } from '../src/pages.mjs';
 
 const root = join(dirname(fileURLToPath(import.meta.url)), '..');
@@ -54,6 +55,13 @@ async function appShots() {
 
 await rm(dist, { recursive: true, force: true });
 await cp(join(root, 'public'), dist, { recursive: true });
+
+async function assetVersion() {
+  const hash = createHash('sha1');
+  for (const f of ['css/site.css', 'js/hero.js', 'js/docs.js', 'img/logo.svg', 'img/favicon.svg']) hash.update(await readFile(join(root, 'public', f)));
+  return hash.digest('hex').slice(0, 8);
+}
+assets.v = await assetVersion();
 
 const team = JSON.parse(await readFile(join(root, 'content/team.json'), 'utf8'));
 const photos = await teamPhotos(team);
