@@ -1,29 +1,44 @@
 // Hintergrund: oben der Sonnenaufgang, beim Scrollen wird er weicher und blendet ins Spiegelbild über.
+// Die Werte laufen mit Verzögerung hinterher und folgen einer S-Kurve, so wirkt die Überblendung weich.
 // Seiten mit viel Text (data-bg="calm") zeigen gleich das zweite Bild, leicht weich.
 (function () {
   var root = document.documentElement;
   var calm = document.body.getAttribute('data-bg') === 'calm';
   var still = window.matchMedia && window.matchMedia('(prefers-reduced-motion: reduce)').matches;
-  var queued = false;
+  var FOLLOW = 0.07;
+  var cur = { s: 0, x: 0 };
+  var running = false;
   var clamp = function (v) { return Math.min(1, Math.max(0, v)); };
+  var smooth = function (v) { v = clamp(v); return v * v * v * (v * (v * 6 - 15) + 10); };
 
-  function update() {
-    queued = false;
-    var s, x;
-    if (calm || still) {
-      s = 0.55; x = calm ? 1 : 0;
+  function target() {
+    if (calm || still) return { s: 0.55, x: calm ? 1 : 0 };
+    var p = window.scrollY / Math.max(window.innerHeight, 1);
+    return { s: smooth(p / 1.1), x: smooth((p - 0.1) / 1.1) };
+  }
+  function apply() {
+    root.style.setProperty('--s', cur.s.toFixed(3));
+    root.style.setProperty('--x', cur.x.toFixed(3));
+  }
+  function step() {
+    var t = target();
+    var k = still ? 1 : FOLLOW;
+    cur.s += (t.s - cur.s) * k;
+    cur.x += (t.x - cur.x) * k;
+    apply();
+    if (Math.abs(t.s - cur.s) > 0.002 || Math.abs(t.x - cur.x) > 0.002) {
+      requestAnimationFrame(step);
     } else {
-      var p = window.scrollY / Math.max(window.innerHeight, 1);
-      s = clamp(p / 0.9);
-      x = clamp((p - 0.2) / 0.7);
+      cur = t;
+      apply();
+      running = false;
     }
-    root.style.setProperty('--s', s.toFixed(3));
-    root.style.setProperty('--x', x.toFixed(3));
   }
   function schedule() {
-    if (!queued) { queued = true; requestAnimationFrame(update); }
+    if (!running) { running = true; requestAnimationFrame(step); }
   }
   window.addEventListener('scroll', schedule, { passive: true });
   window.addEventListener('resize', schedule);
-  update();
+  cur = target();
+  apply();
 })();
