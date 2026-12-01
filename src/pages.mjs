@@ -23,7 +23,7 @@ const stageHtml = `<div class="stage"><canvas id="hero" aria-label="Fahrzeug von
 
 export function homePage(team, photos, appShots) {
   return `<section class="in hero">
-  <div>
+  <div class="intro">
     <h1>Schau hin. <span class="g">Fahr sicher.</span></h1>
     <p class="lead">Die Kamera erkennt, wohin du schaust. Die App prüft Spiegelblick und Schulterblick und bewertet jede Fahrt.</p>
     <div class="btns"><a class="btn" href="/app/">App ansehen</a><a class="btn s" href="/docs/">Technische Dokumentation</a></div>

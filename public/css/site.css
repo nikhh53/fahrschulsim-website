@@ -25,24 +25,29 @@ a{color:inherit}
 .bg{position:fixed;inset:0;z-index:-1;pointer-events:none;overflow:hidden;background:var(--bg)}
 .bg-img{position:absolute;inset:-4%;background:url(/img/bg-spiegel-lg.webp) 45% 60%/cover no-repeat;filter:blur(calc(1.5px + var(--s,0) * 7px));transform:scale(calc(1.02 + var(--s,0) * .03));will-change:filter,opacity}
 .bg-img.b{background-image:url(/img/bg-sonne-lg.webp);background-position:58% 72%;opacity:var(--x,0)}
-.bg-wash{position:absolute;inset:0;background:linear-gradient(90deg,rgba(4,19,26,.86) 0%,rgba(4,19,26,.64) 36%,rgba(4,19,26,.2) 66%,transparent 86%),linear-gradient(180deg,rgba(4,19,26,.4) 0%,transparent 26%,transparent 58%,rgba(4,19,26,.18) 100%);background-color:rgba(4,24,32,calc(.28 - var(--s,0) * .1))}
+.bg-wash{position:absolute;inset:0;background:radial-gradient(ellipse 75% 70% at 50% 38%,rgba(4,19,26,.78) 0%,rgba(4,19,26,.5) 55%,rgba(4,19,26,.12) 100%),linear-gradient(180deg,rgba(4,19,26,.4) 0%,transparent 26%,transparent 58%,rgba(4,19,26,.18) 100%);background-color:rgba(4,24,32,calc(.28 - var(--s,0) * .1))}
 @media(max-width:900px){.bg-img.a{background-image:url(/img/bg-spiegel-sm.webp);background-position:40% 60%}.bg-img.b{background-image:url(/img/bg-sonne-sm.webp);background-position:60% 70%}}
 
-.nav{display:flex;align-items:center;justify-content:space-between;gap:14px;flex-wrap:wrap;padding-block:20px}
+.nav{display:flex;flex-direction:column;align-items:center;gap:clamp(8px,1.4vw,16px);padding-block:clamp(14px,2vw,26px)}
 .nav .logo{display:block;padding:0;line-height:0}
-.brand{display:block;height:clamp(70px,8.5vw,128px);width:auto;max-width:100%}
-.nav ul{display:flex;gap:4px;list-style:none;margin:0;padding:0;flex-wrap:wrap}
+.brand{display:block;height:clamp(60px,7vw,96px);width:auto;max-width:100%}
+.nav.big .brand{height:clamp(96px,15vw,200px)}
+.nav ul{display:flex;gap:4px;list-style:none;margin:0;padding:4px;flex-wrap:wrap;justify-content:center;background:var(--glass);backdrop-filter:blur(14px);-webkit-backdrop-filter:blur(14px);border:1px solid var(--glass-b);border-radius:99px}
 .nav a{display:block;padding:8px 12px;border-radius:99px;color:var(--soft);text-decoration:none;font-size:14.5px}
 .nav a:hover{color:var(--ink)}
 .nav a[aria-current]{background:var(--pill);color:var(--ink);font-weight:600}
 
-.hero{display:grid;grid-template-columns:1.15fr .85fr;gap:clamp(20px,4vw,56px);align-items:center;padding-block:clamp(20px,4vw,48px) clamp(28px,5vw,64px);min-height:min(calc(100svh - 110px),900px)}
+.hero{display:grid;grid-template-columns:minmax(0,1fr);justify-items:center;text-align:center;gap:clamp(24px,4vw,48px);padding-block:clamp(12px,2.4vw,32px) clamp(28px,5vw,64px)}
+.hero .intro{display:grid;justify-items:center}
+.hero h1 .g{display:block}
+.hero .stage{width:100%;max-width:min(920px,100%);justify-self:center}
 .tag{display:inline-flex;align-items:center;gap:8px;font-size:13px;padding:6px 12px;border-radius:99px;background:var(--pill);color:var(--soft);margin-bottom:20px}
 .tag b{width:7px;height:7px;border-radius:50%;background:var(--a1);animation:pulse 2s infinite}
 @keyframes pulse{50%{opacity:.3}}
-.hero h1{font-size:clamp(40px,min(6.4vw,11vh),112px);line-height:.98}
+.hero h1{font-size:clamp(40px,min(7vw,12vh),104px);line-height:.98}
 .g{background:linear-gradient(100deg,var(--a1),var(--a2));-webkit-background-clip:text;background-clip:text;color:transparent}
-.lead{font-size:clamp(16px,1.5vw,22px);color:var(--soft);max-width:44ch;margin:22px 0 28px}
+.lead{font-size:clamp(16px,1.5vw,22px);color:var(--soft);max-width:44ch;margin:22px auto 28px}
+.hero .btns{justify-content:center}
 .btns{display:flex;gap:10px;flex-wrap:wrap}
 .btn{display:inline-block;padding:13px 22px;font-weight:600;font-size:15px;background:linear-gradient(100deg,var(--a1),var(--a2));color:var(--on1);border-radius:99px;text-decoration:none;transition:transform .2s}
 .btn:hover{transform:translateY(-2px)}
@@ -123,7 +128,6 @@ pre code{color:inherit;font:inherit}
 
 @media(max-width:1180px){.toc{display:none}.docs{grid-template-columns:clamp(190px,24vw,240px) minmax(0,1fr)}}
 @media(max-width:900px){
-  .hero{grid-template-columns:1fr;min-height:0}
   .docs{grid-template-columns:minmax(0,1fr)}
   .side{border-right:0;border-bottom:1px solid var(--line);flex-direction:row;flex-wrap:wrap;gap:4px}
   .side b{width:100%;margin-top:6px}

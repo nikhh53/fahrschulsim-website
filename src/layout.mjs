@@ -36,7 +36,7 @@ export function page({ title, description, path, body, scripts = [], calm = true
 </head>
 <body${calm ? ' data-bg="calm"' : ''}>
 <div class="bg" aria-hidden="true"><div class="bg-img a"></div><div class="bg-img b"></div><div class="bg-wash"></div></div>
-<header class="in nav">
+<header class="in nav${calm ? '' : ' big'}">
   <a class="logo" href="/" aria-label="${SITE.name}, Startseite"><img class="brand" src="${a('/img/hexadrive-logo.png')}" width="642" height="263" alt="${SITE.name}"></a>
   <nav aria-label="Hauptmenü"><ul>${nav}</ul></nav>
 </header>
