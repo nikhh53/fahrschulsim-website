@@ -14,5 +14,5 @@ Eigene Regeln:
 - Schriften und Bilder liegen im Repo (`public/`), nichts wird von fremden Servern geladen (Datenschutz). Strenge CSP in `nginx.conf`: kein Inline-Skript, kein Inline-Style.
 - Doku sind Markdown-Dateien in `content/docs` (Kopf mit `title`, `section`, `description`, Reihenfolge nach Dateiname). Zahlenwerte, die noch nicht feststehen, stehen als „Beispielwerte“ da. Nichts erfinden, was das Team nicht entschieden hat.
 - Team in `content/team.json`, Fotos als `public/img/team/<slug>.jpg` (oder png/webp), App-Bilder in `public/img/app/` und `content/app.json`.
-- Design „Aurora“ (hell, Milchglas, Türkis und Koralle) bleibt in `public/css/site.css`. Texte auf Deutsch. Alles muss am Handy gut aussehen.
+- Design: dunkel mit den Logo-Farben Türkis und Koralle, Glasflächen über dem Fahrerbild (`public/css/site.css`). Das Logo (`public/img/hexadrive-logo.png`) hat weiße Schrift und braucht dunklen Grund. Texte auf Deutsch. Alles muss am Handy gut aussehen.
 - Browser-Skripte nur `public/js/hero.js`, `public/js/docs.js` und `public/js/bg.js`; Texte aus Daten nie als HTML einfügen (`textContent`).
