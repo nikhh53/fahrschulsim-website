@@ -57,7 +57,7 @@ export function appPage(shots) {
 }
 
 export function teamPage(team, photos) {
-  return teamSection(team, photos, 'Das Team', 'Wer am BFKVDM Simulator arbeitet.', 'h1');
+  return teamSection(team, photos, 'Das Team', 'Wer an Hexadrive arbeitet.', 'h1');
 }
 
 export function docsPage({ doc, groups, toc, prev, next }) {

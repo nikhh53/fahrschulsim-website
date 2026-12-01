@@ -61,8 +61,8 @@ const docs = await loadDocs();
 const shots = await appShots();
 
 await write('/', page({ title: 'Start', description: 'Fahrschulsimulator mit Headtracking und Bewertung: App-Vorschau und Technische Dokumentation.', path: '/', body: homePage(team, photos), scripts: ['/js/hero.js'] }));
-await write('/app/', page({ title: 'Die App', description: 'Vorschau auf den BFKVDM Simulator.', path: '/app/', body: appPage(shots), scripts: ['/js/hero.js'] }));
-await write('/team/', page({ title: 'Team', description: 'Das Team hinter dem BFKVDM Simulator.', path: '/team/', body: teamPage(team, photos) }));
+await write('/app/', page({ title: 'Die App', description: 'Vorschau auf Hexadrive.', path: '/app/', body: appPage(shots), scripts: ['/js/hero.js'] }));
+await write('/team/', page({ title: 'Team', description: 'Das Team hinter Hexadrive.', path: '/team/', body: teamPage(team, photos) }));
 
 const groups = [];
 for (const d of docs) {
@@ -74,7 +74,7 @@ for (const [i, doc] of docs.entries()) {
   const toc = doc.headings.filter((h) => h.level === 2 || h.level === 3);
   await write(`/docs/${doc.slug}`, page({ title: doc.title, description: doc.description, path: doc.url, body: docsPage({ doc, groups, toc, prev: docs[i - 1], next: docs[i + 1] }), scripts: ['/js/docs.js'] }));
 }
-await write('/docs/', page({ title: 'Dokumentation', description: 'Technische Dokumentation des BFKVDM Simulators.', path: '/docs/', body: docsPage({ doc: docs[0], groups, toc: docs[0].headings, prev: null, next: docs[1] }), scripts: ['/js/docs.js'] }));
+await write('/docs/', page({ title: 'Dokumentation', description: 'Technische Dokumentation von Hexadrive.', path: '/docs/', body: docsPage({ doc: docs[0], groups, toc: docs[0].headings, prev: null, next: docs[1] }), scripts: ['/js/docs.js'] }));
 
 await writeFile(join(dist, 'docs/search.json'), JSON.stringify(docs.map((d) => ({ title: d.title, section: d.section, url: d.url, text: d.text.replace(/[#>*`|]/g, ' ').replace(/\s+/g, ' ').trim() }))));
 console.log(`Gebaut: ${docs.length} Doku-Seiten, ${team.length} Personen, ${shots.length} App-Bilder`);

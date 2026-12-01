@@ -1,7 +1,7 @@
 import { esc } from './markdown.mjs';
 
 export const SITE = {
-  name: 'BFKVDM Simulator',
+  name: 'Hexadrive',
   tagline: 'Fahrschulsimulator mit Headtracking',
   version: '0.1',
 };
@@ -27,12 +27,13 @@ export function page({ title, description, path, body, scripts = [] }) {
 <title>${esc(full)}</title>
 <meta name="description" content="${esc(description)}">
 <meta name="color-scheme" content="light">
+<link rel="icon" type="image/png" href="/img/favicon.png">
 <link rel="stylesheet" href="/css/site.css">
 </head>
 <body>
 <div class="fx" aria-hidden="true"><i></i><i></i><i></i></div>
 <header class="in nav">
-  <a class="logo" href="/"><span class="dot"></span>${SITE.name}</a>
+  <a class="logo" href="/"><img class="mark" src="/img/logo.png" width="36" height="36" alt="">${SITE.name}</a>
   <nav aria-label="Hauptmenü"><ul>${nav}</ul></nav>
 </header>
 <main>

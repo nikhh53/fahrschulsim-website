@@ -1,12 +1,12 @@
 ---
 title: Überblick
 section: Einstieg
-description: Was der BFKVDM Simulator ist und wie die Dokumentation aufgebaut ist.
+description: Was Hexadrive ist und wie die Dokumentation aufgebaut ist.
 ---
 
 ## Worum es geht
 
-Der BFKVDM Simulator ist ein Fahrschulsimulator mit Headtracking. Eine Kamera erkennt, wohin der Fahrer schaut. Die App prüft Spiegelblick und Schulterblick und bewertet jede Fahrt.
+Hexadrive ist ein Fahrschulsimulator mit Headtracking. Eine Kamera erkennt, wohin der Fahrer schaut. Die App prüft Spiegelblick und Schulterblick und bewertet jede Fahrt.
 
 > Diese Dokumentation ist ein Entwurf. Das Team trägt die Details ein, sobald sie feststehen. Alle Zahlenwerte sind Beispielwerte.
 
