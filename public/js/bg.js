@@ -1,4 +1,4 @@
-// Hintergrund: oben der Sonnenaufgang, beim Scrollen wird er weicher und blendet ins Spiegelbild über.
+// Hintergrund: oben das Spiegelbild, beim Scrollen wird es weicher und blendet in den Sonnenaufgang über.
 // Die Werte laufen mit Verzögerung hinterher und folgen einer S-Kurve, so wirkt die Überblendung weich.
 // Seiten mit viel Text (data-bg="calm") zeigen gleich das zweite Bild, leicht weich.
 (function () {
