@@ -34,8 +34,8 @@ export function page({ title, description, path, body, scripts = [], calm = true
 <link rel="icon" type="image/png" href="${a('/img/favicon.png')}">
 <link rel="stylesheet" href="${a('/css/site.css')}">
 </head>
-<body data-bg-min="${calm ? '0.55' : '0'}">
-<div class="bg" aria-hidden="true"><div class="bg-img"></div><div class="bg-wash"></div></div>
+<body${calm ? ' data-bg="calm"' : ''}>
+<div class="bg" aria-hidden="true"><div class="bg-img a"></div><div class="bg-img b"></div><div class="bg-wash"></div></div>
 <header class="in nav">
   <a class="logo" href="/" aria-label="${SITE.name}, Startseite"><img class="brand" src="${a('/img/hexadrive-logo.png')}" width="642" height="263" alt="${SITE.name}"></a>
   <nav aria-label="Hauptmenü"><ul>${nav}</ul></nav>
