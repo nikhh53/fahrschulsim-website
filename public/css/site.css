@@ -136,3 +136,10 @@ pre code{color:inherit;font:inherit}
 .feat.big{min-height:clamp(200px,20vw,260px)}
 .feat.big .ic{position:absolute;right:clamp(20px,4vw,64px);top:50%;width:clamp(110px,14vw,190px);margin:0;opacity:.14;transform:translateY(-50%);stroke-width:1.6}
 @media(max-width:900px){.feat.big .ic{width:96px;opacity:.12}}
+
+/* Weiche Seitenwechsel: Hintergrund bleibt stehen, der Rest blendet über (Browser ohne Unterstützung laden normal) */
+@view-transition{navigation:auto}
+.bg{view-transition-name:bg}
+::view-transition-group(bg){animation-duration:.45s}
+::view-transition-old(root),::view-transition-new(root){animation-duration:.3s}
+@media(prefers-reduced-motion:reduce){@view-transition{navigation:none}}
