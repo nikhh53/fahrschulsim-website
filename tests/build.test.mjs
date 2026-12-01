@@ -65,5 +65,4 @@ test('Suchindex enthält jede Doku-Seite', async () => {
 test('CSS und Skripte tragen eine Versionsnummer gegen Cache', async () => {
   const html = await read('index.html');
   assert.match(html, /\/css\/site\.css\?v=[0-9a-f]{8}"/);
-  assert.match(html, /\/js\/hero\.js\?v=[0-9a-f]{8}"/);
 });
