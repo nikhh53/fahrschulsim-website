@@ -1,0 +1,14 @@
+{
+  "name": "bfkvdm-simulator-website",
+  "version": "0.1.0",
+  "private": true,
+  "type": "module",
+  "description": "Website des BFKVDM Simulators: App-Vorschau und Technische Dokumentation",
+  "engines": { "node": ">=22" },
+  "scripts": {
+    "build": "node scripts/build.mjs",
+    "start": "node scripts/serve.mjs",
+    "check": "node scripts/check.mjs",
+    "test": "node --test \"tests/*.test.mjs\""
+  }
+}
