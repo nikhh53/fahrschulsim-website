@@ -31,10 +31,12 @@ a{color:inherit}
 .nav{display:flex;flex-direction:column;align-items:center;gap:clamp(8px,1.4vw,16px);padding-block:clamp(14px,2vw,26px)}
 .nav .logo{display:block;padding:0;line-height:0}
 .brand{display:block;height:clamp(84px,12vw,160px);width:auto;max-width:100%}
-.nav ul{display:flex;gap:4px;list-style:none;margin:0;padding:4px;flex-wrap:wrap;justify-content:center;background:var(--glass);backdrop-filter:blur(14px);-webkit-backdrop-filter:blur(14px);border:1px solid var(--glass-b);border-radius:99px}
-.nav a{display:block;padding:8px 12px;border-radius:99px;color:var(--soft);text-decoration:none;font-size:14.5px}
+.nav ul{display:flex;gap:clamp(10px,2.4vw,30px);list-style:none;margin:0;padding:0;flex-wrap:wrap;justify-content:center}
+.nav a{position:relative;display:block;padding:8px 4px;color:var(--soft);text-decoration:none;font-size:15px;transition:color .2s}
+.nav a::after{content:"";position:absolute;left:0;right:0;bottom:0;height:3px;border-radius:2px;background:linear-gradient(90deg,var(--a1),var(--a2));transform:scaleX(0);transition:transform .35s cubic-bezier(.3,.7,.2,1)}
 .nav a:hover{color:var(--ink)}
-.nav a[aria-current]{background:var(--pill);color:var(--ink);font-weight:600}
+.nav a:hover::after,.nav a[aria-current]::after{transform:scaleX(1)}
+.nav a[aria-current]{color:var(--ink);font-weight:600}
 
 .hero{display:grid;grid-template-columns:minmax(0,1fr);justify-items:center;text-align:center;gap:clamp(24px,4vw,48px);padding-block:clamp(12px,2.4vw,32px) clamp(28px,5vw,64px)}
 .hero .intro{display:grid;justify-items:center}
@@ -47,8 +49,24 @@ a{color:inherit}
 .lead{font-size:clamp(16px,1.5vw,22px);color:var(--soft);max-width:44ch;margin:22px auto 28px}
 .hero .btns{justify-content:center}
 .btns{display:flex;gap:10px;flex-wrap:wrap}
-.btn{display:inline-block;padding:13px 22px;font-weight:600;font-size:15px;background:linear-gradient(100deg,var(--a1),var(--a2));color:var(--on1);border-radius:99px;text-decoration:none;transition:transform .2s}
-.btn:hover{transform:translateY(-2px)}
+.btn{position:relative;overflow:hidden;display:inline-block;white-space:nowrap;padding:13px 56px 13px 24px;font-weight:600;font-size:15px;background:linear-gradient(100deg,var(--a1),var(--a2));color:var(--on1);border-radius:99px;text-decoration:none}
+.btn::before,.btn::after{content:"";position:absolute;top:50%;background:currentColor;-webkit-mask:center/contain no-repeat;mask:center/contain no-repeat}
+.btn::after{right:20px;width:20px;height:20px;margin-top:-10px;-webkit-mask-image:url(/img/arrow.svg);mask-image:url(/img/arrow.svg);transition:opacity .2s,transform .3s}
+.btn::before{right:16px;width:32px;height:15px;margin-top:-7px;-webkit-mask-image:url(/img/car.svg);mask-image:url(/img/car.svg);opacity:0}
+/* Hover: der Pfeil wird zum Auto, fährt rechts hinaus, links wieder herein und schiebt den Text nach rechts */
+@media(hover:hover) and (prefers-reduced-motion:no-preference){
+  .btn{transition:padding .5s cubic-bezier(.3,.7,.2,1) .45s}
+  .btn:hover,.btn:focus-visible{padding:13px 28px 13px 52px}
+  .btn:hover::after,.btn:focus-visible::after{opacity:0;transform:scale(.4)}
+  .btn:hover::before,.btn:focus-visible::before{animation:drive 1s cubic-bezier(.45,0,.25,1) forwards}
+}
+@keyframes drive{
+  0%{opacity:0;right:16px;transform:scale(.5)}
+  14%{opacity:1;right:16px;transform:scale(1)}
+  52%{right:-44px;opacity:1}
+  52.1%{right:calc(100% + 8px)}
+  100%{right:calc(100% - 46px);opacity:1}
+}
 .btn.s{background:transparent;color:var(--ink);box-shadow:inset 0 0 0 1.5px var(--line)}
 
 
