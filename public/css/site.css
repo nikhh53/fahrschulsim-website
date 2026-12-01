@@ -30,6 +30,9 @@ a{color:inherit}
 
 .nav{display:flex;flex-direction:column;align-items:center;gap:clamp(8px,1.4vw,16px);padding-block:clamp(14px,2vw,26px)}
 .nav .logo{display:block;padding:0;line-height:0}
+.nav .logo::after{content:none}
+.brand{transition:filter .35s ease}
+.logo:hover .brand,.logo:focus-visible .brand{filter:drop-shadow(0 0 10px rgba(80,220,230,.55)) brightness(1.08)}
 .brand{display:block;height:clamp(84px,12vw,160px);width:auto;max-width:100%}
 .nav ul{display:flex;gap:clamp(10px,2.4vw,30px);list-style:none;margin:0;padding:0;flex-wrap:wrap;justify-content:center}
 .nav a{position:relative;display:block;padding:8px 4px;color:var(--soft);text-decoration:none;font-size:15px;transition:color .2s}
@@ -142,7 +145,7 @@ pre code{color:inherit;font:inherit}
 .toc .l3{padding-left:10px}
 .pager{display:flex;justify-content:space-between;gap:12px;margin-top:34px;padding-top:18px;border-top:1px solid var(--line);font-weight:600;font-size:14.5px}
 .pager a{text-decoration:none;color:var(--a1)}
-.foot{padding-block:24px;font-size:13px;color:var(--soft);display:flex;justify-content:space-between;gap:12px;flex-wrap:wrap;border-top:1px solid var(--line);margin-top:24px}
+.foot{padding-block:12px;border-top:1px solid var(--line);margin-top:24px}
 
 @media(max-width:1180px){.toc{display:none}.docs{grid-template-columns:clamp(190px,24vw,240px) minmax(0,1fr)}}
 @media(max-width:900px){
