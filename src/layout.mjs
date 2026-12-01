@@ -17,7 +17,7 @@ const NAV = [
   ['/team/', 'Team'],
 ];
 
-export function page({ title, description, path, body, scripts = [] }) {
+export function page({ title, description, path, body, scripts = [], calm = true }) {
   const full = path === '/' ? SITE.name : `${title} · ${SITE.name}`;
   const nav = NAV.map(([href, label]) => {
     const on = href === '/' ? path === '/' : path.startsWith(href);
@@ -34,8 +34,8 @@ export function page({ title, description, path, body, scripts = [] }) {
 <link rel="icon" type="image/svg+xml" href="${a('/img/favicon.svg')}">
 <link rel="stylesheet" href="${a('/css/site.css')}">
 </head>
-<body>
-<div class="fx" aria-hidden="true"><i></i><i></i><i></i></div>
+<body data-bg-min="${calm ? '0.55' : '0'}">
+<div class="bg" aria-hidden="true"><div class="bg-img"></div><div class="bg-wash"></div></div>
 <header class="in nav">
   <a class="logo" href="/" aria-label="${SITE.name}, Startseite"><img class="mark" src="${a('/img/logo.svg')}" width="38" height="38" alt=""><span class="word">HEXA<b>DRIVE</b></span></a>
   <nav aria-label="Hauptmenü"><ul>${nav}</ul></nav>
@@ -47,6 +47,7 @@ ${body}
   <span>${SITE.name} · Schulprojekt Umschulung</span>
   <span>Version ${SITE.version} · Entwurf</span>
 </footer>
+<script src="${a('/js/bg.js')}" defer></script>
 ${scripts.map((s) => `<script src="${a(s)}" defer></script>`).join('\n')}
 </body>
 </html>

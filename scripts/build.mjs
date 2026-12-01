@@ -58,7 +58,7 @@ await cp(join(root, 'public'), dist, { recursive: true });
 
 async function assetVersion() {
   const hash = createHash('sha1');
-  for (const f of ['css/site.css', 'js/hero.js', 'js/docs.js', 'img/logo.svg', 'img/favicon.svg']) hash.update(await readFile(join(root, 'public', f)));
+  for (const f of ['css/site.css', 'js/hero.js', 'js/docs.js', 'js/bg.js', 'img/logo.svg', 'img/favicon.svg']) hash.update(await readFile(join(root, 'public', f)));
   return hash.digest('hex').slice(0, 8);
 }
 assets.v = await assetVersion();
@@ -68,7 +68,7 @@ const photos = await teamPhotos(team);
 const docs = await loadDocs();
 const shots = await appShots();
 
-await write('/', page({ title: 'Start', description: 'Fahrschulsimulator mit Headtracking und Bewertung: App-Vorschau und Technische Dokumentation.', path: '/', body: homePage(team, photos), scripts: ['/js/hero.js'] }));
+await write('/', page({ title: 'Start', description: 'Fahrschulsimulator mit Headtracking und Bewertung: App-Vorschau und Technische Dokumentation.', path: '/', body: homePage(team, photos), scripts: ['/js/hero.js'], calm: false }));
 await write('/app/', page({ title: 'Die App', description: 'Vorschau auf Hexadrive.', path: '/app/', body: appPage(shots), scripts: ['/js/hero.js'] }));
 await write('/team/', page({ title: 'Team', description: 'Das Team hinter Hexadrive.', path: '/team/', body: teamPage(team, photos) }));
 
