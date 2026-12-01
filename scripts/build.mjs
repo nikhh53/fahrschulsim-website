@@ -53,6 +53,16 @@ async function appShots() {
   return shots;
 }
 
+async function storySteps() {
+  const steps = JSON.parse(await readFile(join(root, 'content/story.json'), 'utf8'));
+  for (const st of steps) {
+    if (!st.file) { st.src = ''; continue; }
+    if (!(await exists(join(root, 'public/img/story', st.file)))) throw new Error(`Bild fehlt: public/img/story/${st.file}`);
+    st.src = `/img/story/${st.file}`;
+  }
+  return steps;
+}
+
 await rm(dist, { recursive: true, force: true });
 await cp(join(root, 'public'), dist, { recursive: true });
 
@@ -67,8 +77,9 @@ const team = JSON.parse(await readFile(join(root, 'content/team.json'), 'utf8'))
 const photos = await teamPhotos(team);
 const docs = await loadDocs();
 const shots = await appShots();
+const story = await storySteps();
 
-await write('/', page({ title: 'Start', description: 'Fahrschulsimulator mit Headtracking und Bewertung: App-Vorschau und Technische Dokumentation.', path: '/', body: homePage(team, photos), calm: false }));
+await write('/', page({ title: 'Start', description: 'Fahrschulsimulator mit Headtracking und Bewertung: von der Idee zur App.', path: '/', body: homePage(story), calm: false }));
 await write('/app/', page({ title: 'Die App', description: 'Vorschau auf Hexadrive.', path: '/app/', body: appPage(shots) }));
 await write('/team/', page({ title: 'Team', description: 'Das Team hinter Hexadrive.', path: '/team/', body: teamPage(team, photos) }));
 

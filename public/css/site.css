@@ -100,6 +100,15 @@ a{color:inherit}
 .shot figcaption{padding:16px 20px 20px;color:var(--soft);font-size:14.5px}
 .shot b{display:block;color:var(--ink);font-size:17px;margin-bottom:2px}
 
+.steps{list-style:none;margin:0;padding:0;display:grid;gap:14px}
+.step{display:grid;grid-template-columns:1fr 1fr;gap:clamp(16px,3vw,36px);align-items:center;padding:clamp(16px,2.4vw,26px);background:var(--tile);border:1px solid var(--glass-b);border-radius:28px;box-shadow:var(--shadow2)}
+.step:nth-child(even) .step-t{order:2}
+.step-t span{display:inline-grid;place-items:center;width:34px;height:34px;border-radius:50%;background:linear-gradient(135deg,var(--a1),var(--a2));color:#05110f;font-weight:700;font-size:15px}
+.step-t h3{margin:12px 0 6px;font-size:clamp(20px,2.4vw,26px)}
+.step-t p{margin:0;color:var(--soft);max-width:44ch}
+.step img,.step .ph{border-radius:18px;aspect-ratio:16/9}
+@media(max-width:720px){.step{grid-template-columns:1fr}.step:nth-child(even) .step-t{order:0}}
+
 .team{display:grid;grid-template-columns:repeat(3,1fr);gap:14px;list-style:none;margin:0;padding:0}
 .person{display:flex;flex-direction:column;gap:18px;padding:22px;background:var(--tile);border:1px solid var(--glass-b);border-radius:28px;box-shadow:var(--shadow2);transition:transform .25s;min-width:0}
 .person:hover{transform:translateY(-4px)}
