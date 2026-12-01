@@ -21,11 +21,11 @@ export function teamSection(team, photos, heading = 'Das Team', sub = 'Sechs Per
 
 function storySection(story) {
   const steps = story
-    .map((st, n) => {
+    .map((st) => {
       const media = st.src
         ? `<img src="${st.src}" alt="${esc(st.title)}" loading="lazy">`
         : `<div class="ph" role="img" aria-label="Foto folgt">Foto folgt</div>`;
-      return `<li class="step"><div class="step-t"><span>${n + 1}</span><h3>${esc(st.title)}</h3><p>${esc(st.text)}</p></div>${media}</li>`;
+      return `<li class="step"><div class="step-t"><h3>${esc(st.title)}</h3><p>${esc(st.text)}</p></div>${media}</li>`;
     })
     .join('');
   return `<section class="sec in story"><h2>Von der Idee zur App</h2><p class="sub">So ist Hexadrive entstanden.</p><ol class="steps">${steps}</ol></section>`;

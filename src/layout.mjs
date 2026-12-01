@@ -47,7 +47,7 @@ export function page({ title, description, path, body, scripts = [], calm = true
 <main>
 ${body}
 </main>
-<footer class="in foot"></footer>
+<footer class="in foot"><a class="top" href="#top">Nach oben</a></footer>
 <script src="${a('/js/bg.js')}" defer></script>
 ${scripts.map((s) => `<script src="${a(s)}" defer></script>`).join('\n')}
 </body>
