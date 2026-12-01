@@ -1,5 +1,9 @@
 import { esc } from './markdown.mjs';
 
+// Wird vom Build gesetzt: Hash der Dateien, damit Browser und Cloudflare nach einem Update nie altes CSS zeigen.
+export const assets = { v: '' };
+const a = (url) => (assets.v ? `${url}?v=${assets.v}` : url);
+
 export const SITE = {
   name: 'Hexadrive',
   tagline: 'Fahrschulsimulator mit Headtracking',
@@ -27,13 +31,13 @@ export function page({ title, description, path, body, scripts = [] }) {
 <title>${esc(full)}</title>
 <meta name="description" content="${esc(description)}">
 <meta name="color-scheme" content="light">
-<link rel="icon" type="image/png" href="/img/favicon.png">
-<link rel="stylesheet" href="/css/site.css">
+<link rel="icon" type="image/svg+xml" href="${a('/img/favicon.svg')}">
+<link rel="stylesheet" href="${a('/css/site.css')}">
 </head>
 <body>
 <div class="fx" aria-hidden="true"><i></i><i></i><i></i></div>
 <header class="in nav">
-  <a class="logo" href="/"><img class="mark" src="/img/logo.png" width="36" height="36" alt="">${SITE.name}</a>
+  <a class="logo" href="/" aria-label="${SITE.name}, Startseite"><img class="mark" src="${a('/img/logo.svg')}" width="38" height="38" alt=""><span class="word">HEXA<b>DRIVE</b></span></a>
   <nav aria-label="Hauptmenü"><ul>${nav}</ul></nav>
 </header>
 <main>
@@ -43,7 +47,7 @@ ${body}
   <span>${SITE.name} · Schulprojekt Umschulung</span>
   <span>Version ${SITE.version} · Entwurf</span>
 </footer>
-${scripts.map((s) => `<script src="${s}" defer></script>`).join('\n')}
+${scripts.map((s) => `<script src="${a(s)}" defer></script>`).join('\n')}
 </body>
 </html>
 `;

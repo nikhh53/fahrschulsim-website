@@ -34,7 +34,7 @@ test('alle Seiten sind da', async () => {
 test('alle internen Links und Dateien führen irgendwohin', async () => {
   for (const file of await htmlFiles(dist)) {
     const html = await readFile(file, 'utf8');
-    for (const [, url] of html.matchAll(/(?:href|src)="(\/[^"#]*)(?:#[^"]*)?"/g)) {
+    for (const [, url] of html.matchAll(/(?:href|src)="(\/[^"#?]*)(?:[?#][^"]*)?"/g)) {
       const target = url.endsWith('/') ? join(dist, url, 'index.html') : join(dist, url);
       await access(target).catch(() => assert.fail(`${file}: ${url} fehlt`));
     }
@@ -60,4 +60,10 @@ test('Suchindex enthält jede Doku-Seite', async () => {
   const index = JSON.parse(await read('docs/search.json'));
   assert.ok(index.length >= 8);
   for (const d of index) await access(join(dist, d.url, 'index.html'));
+});
+
+test('CSS und Skripte tragen eine Versionsnummer gegen Cache', async () => {
+  const html = await read('index.html');
+  assert.match(html, /\/css\/site\.css\?v=[0-9a-f]{8}"/);
+  assert.match(html, /\/js\/hero\.js\?v=[0-9a-f]{8}"/);
 });
