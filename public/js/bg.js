@@ -3,7 +3,8 @@
 // Seiten mit viel Text (data-bg="calm") zeigen gleich das zweite Bild, leicht weich.
 (function () {
   var root = document.documentElement;
-  var calm = document.body.getAttribute('data-bg') === 'calm';
+  // Ruhige Seiten stehen schon im CSS (body[data-bg=calm]); ein Skript würde sie erst nach dem ersten Bild ändern.
+  if (document.body.getAttribute('data-bg') === 'calm') return;
   var still = window.matchMedia && window.matchMedia('(prefers-reduced-motion: reduce)').matches;
   var FOLLOW = 0.07;
   var cur = { s: 0, x: 0 };
@@ -12,7 +13,7 @@
   var smooth = function (v) { v = clamp(v); return v * v * v * (v * (v * 6 - 15) + 10); };
 
   function target() {
-    if (calm || still) return { s: 0.55, x: calm ? 1 : 0 };
+    if (still) return { s: 0.55, x: 0 };
     var p = window.scrollY / Math.max(window.innerHeight, 1);
     return { s: smooth(p / 1.1), x: smooth((p - 0.1) / 1.1) };
   }

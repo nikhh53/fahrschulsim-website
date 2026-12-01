@@ -32,6 +32,10 @@ export function page({ title, description, path, body, scripts = [], calm = true
 <meta name="description" content="${esc(description)}">
 <meta name="color-scheme" content="light">
 <link rel="icon" type="image/png" href="${a('/img/favicon.png')}">
+<link rel="preload" href="/fonts/PlusJakartaSans-400.ttf" as="font" type="font/ttf" crossorigin>
+<link rel="preload" href="/fonts/PlusJakartaSans-800.ttf" as="font" type="font/ttf" crossorigin>
+<link rel="preload" href="/img/bg-${calm ? 'sonne' : 'spiegel'}-lg.webp" as="image" media="(min-width:901px)">
+<link rel="preload" href="/img/bg-${calm ? 'sonne' : 'spiegel'}-sm.webp" as="image" media="(max-width:900px)">
 <link rel="stylesheet" href="${a('/css/site.css')}">
 </head>
 <body${calm ? ' data-bg="calm"' : ''}>
