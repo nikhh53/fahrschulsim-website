@@ -1,7 +1,7 @@
 import { esc } from './markdown.mjs';
 
 export const SITE = {
-  name: 'BFKVDM Simulator',
+  name: 'Hexadrive',
   tagline: 'Fahrschulsimulator mit Headtracking',
   version: '0.1',
 };

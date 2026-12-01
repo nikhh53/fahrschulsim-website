@@ -1,4 +1,4 @@
-# Regeln für KI-Unterstützung im BFKVDM Simulator (Website)
+# Regeln für KI-Unterstützung bei Hexadrive (Website)
 
 Schulprojekt von Niks Umschulungsklasse, nicht Teil von NQ Development. Die Seite läuft aber auf Niks NQ-Server, deshalb
 gelten dieselben Arbeitsregeln wie in `NQDevelopment/nq_bot`:

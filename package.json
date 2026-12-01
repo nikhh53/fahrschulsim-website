@@ -1,9 +1,9 @@
 {
-  "name": "bfkvdm-simulator-website",
+  "name": "hexadrive-website",
   "version": "0.1.0",
   "private": true,
   "type": "module",
-  "description": "Website des BFKVDM Simulators: App-Vorschau und Technische Dokumentation",
+  "description": "Website von Hexadrive: App-Vorschau und Technische Dokumentation",
   "engines": { "node": ">=22" },
   "scripts": {
     "build": "node scripts/build.mjs",

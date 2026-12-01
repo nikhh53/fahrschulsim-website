@@ -1,6 +1,6 @@
-# BFKVDM Simulator: Website
+# Hexadrive: Website
 
-Vorschau der App und Technische Dokumentation des BFKVDM Simulators, eines Fahrschulsimulators mit Headtracking und Bewertung.
+Vorschau der App und Technische Dokumentation von Hexadrive, eines Fahrschulsimulators mit Headtracking und Bewertung.
 
 ```
 npm run build   # baut die Seite nach dist/
