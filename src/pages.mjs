@@ -19,7 +19,19 @@ export function teamSection(team, photos, heading = 'Das Team', sub = 'Sechs Per
     .join('')}</ul></section>`;
 }
 
-export function homePage(team, photos, appShots) {
+function storySection(story) {
+  const steps = story
+    .map((st, n) => {
+      const media = st.src
+        ? `<img src="${st.src}" alt="${esc(st.title)}" loading="lazy">`
+        : `<div class="ph" role="img" aria-label="Foto folgt">Foto folgt</div>`;
+      return `<li class="step"><div class="step-t"><span>${n + 1}</span><h3>${esc(st.title)}</h3><p>${esc(st.text)}</p></div>${media}</li>`;
+    })
+    .join('');
+  return `<section class="sec in story"><h2>Von der Idee zur App</h2><p class="sub">So ist Hexadrive entstanden.</p><ol class="steps">${steps}</ol></section>`;
+}
+
+export function homePage(story) {
   return `<section class="in hero">
   <div class="intro">
     <h1>Schau hin. <span class="g">Fahr sicher.</span></h1>
@@ -35,8 +47,7 @@ export function homePage(team, photos, appShots) {
     <article class="feat big"><svg class="ic" viewBox="0 0 48 48" aria-hidden="true"><path d="M7 41V7M7 41h35"/><path d="M13 32l9-9 6 6 12-14"/></svg><h3>Auswertung</h3><p>Nach der Fahrt siehst du, wo du hingeschaut hast und was gefehlt hat.</p></article>
   </div>
 </section>
-<section class="sec in"><h2>Die Doku zum Nachlesen</h2><p class="sub">Aufbau, Berechnung und Bewertung, so wie wir sie bauen.</p><div class="btns"><a class="btn" href="/docs/">Dokumentation öffnen</a></div></section>
-${teamSection(team, photos)}`;
+${storySection(story)}`;
 }
 
 export function appPage(shots) {
