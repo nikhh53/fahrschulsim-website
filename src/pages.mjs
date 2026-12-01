@@ -19,8 +19,6 @@ export function teamSection(team, photos, heading = 'Das Team', sub = 'Sechs Per
     .join('')}</ul></section>`;
 }
 
-const stageHtml = `<div class="stage"><canvas id="hero" aria-label="Fahrzeug von oben, der Blickwinkel des Fahrers folgt Maus oder Finger"></canvas><span class="hint">Bewege die Maus oder den Finger</span><div class="hud"><div class="yaw">Kopfdrehung<b id="yaw">0°</b></div><div class="badge" id="badge">Kein Schulterblick</div></div></div>`;
-
 export function homePage(team, photos, appShots) {
   return `<section class="in hero">
   <div class="intro">
@@ -28,14 +26,13 @@ export function homePage(team, photos, appShots) {
     <p class="lead">Die Kamera erkennt, wohin du schaust. Die App prüft Spiegelblick und Schulterblick und bewertet jede Fahrt.</p>
     <div class="btns"><a class="btn" href="/app/">App ansehen</a><a class="btn s" href="/docs/">Technische Dokumentation</a></div>
   </div>
-  ${stageHtml}
 </section>
-<section class="sec in"><h2>Was die App kann</h2><p class="sub">Vom Kamerabild bis zur Bewertung in einer Fahrt.</p>
-  <div class="bento">
-    <div class="tile x"><h3>Headtracking per Kamera</h3><p>Aus dem Kamerabild wird der Kopfwinkel berechnet. Das reicht für Spiegel, Schulterblick und die Blickrichtung beim Abbiegen.</p></div>
-    <div class="tile"><h3>Bewertung</h3><p>Jede Fahrt bekommt Punkte für die Blicke, die gezählt haben.</p></div>
-    <div class="tile w"><h3>Fahrsituationen</h3><p>Spurwechsel, Abbiegen und Anfahren, jeweils mit eigenen Blickregeln.</p></div>
-    <div class="tile w"><h3>Auswertung</h3><p>Nach der Fahrt siehst du, wo du hingeschaut hast und was gefehlt hat.</p></div>
+<section class="sec in feats"><h2>Was die App kann</h2><p class="sub">Vom Kamerabild bis zur Bewertung in einer Fahrt.</p>
+  <div class="feat-grid">
+    <article class="feat big"><svg class="ic" viewBox="0 0 48 48" aria-hidden="true"><rect x="5" y="14" width="38" height="25" rx="5"/><circle cx="24" cy="26.5" r="7.5"/><path d="M17 14l3-5h8l3 5"/></svg><h3>Headtracking per Kamera</h3><p>Aus dem Kamerabild wird der Kopfwinkel berechnet. Das reicht für Spiegel, Schulterblick und die Blickrichtung beim Abbiegen.</p></article>
+    <article class="feat"><svg class="ic" viewBox="0 0 48 48" aria-hidden="true"><path d="M8 40h32M8 40L38 14"/><path d="M18 40a10 10 0 0 0-3.3-7.4"/></svg><h3>Bewertung</h3><p>Jede Fahrt bekommt Punkte für die Blicke, die gezählt haben.</p></article>
+    <article class="feat"><svg class="ic" viewBox="0 0 48 48" aria-hidden="true"><path d="M17 42L21 6M31 42L27 6"/><path d="M24 10v6M24 22v6M24 34v6"/></svg><h3>Fahrsituationen</h3><p>Spurwechsel, Abbiegen und Anfahren, jeweils mit eigenen Blickregeln.</p></article>
+    <article class="feat big"><svg class="ic" viewBox="0 0 48 48" aria-hidden="true"><path d="M7 41V7M7 41h35"/><path d="M13 32l9-9 6 6 12-14"/></svg><h3>Auswertung</h3><p>Nach der Fahrt siehst du, wo du hingeschaut hast und was gefehlt hat.</p></article>
   </div>
 </section>
 <section class="sec in"><h2>Die Doku zum Nachlesen</h2><p class="sub">Aufbau, Berechnung und Bewertung, so wie wir sie bauen.</p><div class="btns"><a class="btn" href="/docs/">Dokumentation öffnen</a></div></section>
@@ -51,8 +48,7 @@ export function appPage(shots) {
       return `<figure class="shot">${media}<figcaption><b>${esc(s.title)}</b>${esc(s.text)}</figcaption></figure>`;
     })
     .join('');
-  return `<section class="in sec"><div class="tag"><b></b>Vorschau</div><h1 class="page-h">Die App</h1><p class="sub">So sieht der Simulator aus. Die Bilder kommen aus der laufenden App.</p><div class="shots">${cards}</div></section>
-<section class="in sec"><h2>Probier den Blick aus</h2><p class="sub">Bewege Maus oder Finger: ab 45° Kopfdrehung zählt ein Schulterblick.</p>${stageHtml}</section>`;
+  return `<section class="in sec"><div class="tag"><b></b>Vorschau</div><h1 class="page-h">Die App</h1><p class="sub">So sieht der Simulator aus. Die Bilder kommen aus der laufenden App.</p><div class="shots">${cards}</div></section>`;
 }
 
 export function teamPage(team, photos) {
