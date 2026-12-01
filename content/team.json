@@ -1,0 +1,8 @@
+[
+  { "slug": "niklas-bakowsky", "name": "Niklas Bakowsky", "role": "Projektleitung", "text": "Plant das Projekt und hält das Team zusammen." },
+  { "slug": "theis-dagefoerde", "name": "Theis Dageförde", "role": "Technischer Ansprechpartner", "text": "Erster Kontakt bei technischen Fragen." },
+  { "slug": "stephan-kerbusk", "name": "Stephan Kerbusk", "role": "3D-Modelling", "text": "Baut die 3D-Modelle der Simulation." },
+  { "slug": "christian-fischer", "name": "Christian Fischer", "role": "Rolle folgt", "text": "Aufgabe wird noch festgelegt." },
+  { "slug": "fabian-meyn", "name": "Fabian Meyn", "role": "Rolle folgt", "text": "Aufgabe wird noch festgelegt." },
+  { "slug": "etienne-volz", "name": "Etienne Volz", "role": "Rolle folgt", "text": "Aufgabe wird noch festgelegt." }
+]

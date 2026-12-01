@@ -1,0 +1,82 @@
+import { esc } from './markdown.mjs';
+import { SITE } from './layout.mjs';
+
+const initials = (name) => name.split(/\s+/).map((p) => p[0]).slice(0, 2).join('').toUpperCase();
+
+export function avatar(member, photo) {
+  return photo
+    ? `<img class="av" src="${photo}" alt="${esc(member.name)}" width="64" height="64" loading="lazy">`
+    : `<div class="av" aria-hidden="true">${initials(member.name)}</div>`;
+}
+
+function personCard(member, photo) {
+  return `<li class="person">${avatar(member, photo)}<div><em>${esc(member.role)}</em><b>${esc(member.name)}</b><small>${esc(member.text)}</small></div></li>`;
+}
+
+export function teamSection(team, photos, heading = 'Das Team', sub = 'Sechs Personen, ein Simulator.', h = 'h2') {
+  return `<section class="sec in" id="team"><${h}${h === 'h1' ? ' class="page-h"' : ''}>${heading}</${h}><p class="sub">${sub}</p><ul class="team">${team
+    .map((m) => personCard(m, photos[m.slug]))
+    .join('')}</ul></section>`;
+}
+
+const stageHtml = `<div class="stage"><canvas id="hero" aria-label="Fahrzeug von oben, der Blickwinkel des Fahrers folgt Maus oder Finger"></canvas><span class="hint">Bewege die Maus oder den Finger</span><div class="hud"><div class="yaw">Kopfdrehung<b id="yaw">0°</b></div><div class="badge" id="badge">Kein Schulterblick</div></div></div>`;
+
+export function homePage(team, photos, appShots) {
+  return `<section class="in hero">
+  <div>
+    <div class="tag"><b></b>${SITE.tagline}</div>
+    <h1>Schau hin. <span class="g">Fahr sicher.</span></h1>
+    <p class="lead">Die Kamera erkennt, wohin du schaust. Die App prüft Spiegelblick und Schulterblick und bewertet jede Fahrt.</p>
+    <div class="btns"><a class="btn" href="/app/">App ansehen</a><a class="btn s" href="/docs/">Technische Dokumentation</a></div>
+  </div>
+  ${stageHtml}
+</section>
+<section class="sec in"><h2>Was die App kann</h2><p class="sub">Vom Kamerabild bis zur Bewertung in einer Fahrt.</p>
+  <div class="bento">
+    <div class="tile x"><h3>Headtracking per Kamera</h3><p>Aus dem Kamerabild wird der Kopfwinkel berechnet. Das reicht für Spiegel, Schulterblick und die Blickrichtung beim Abbiegen.</p></div>
+    <div class="tile"><h3>Bewertung</h3><p>Jede Fahrt bekommt Punkte für die Blicke, die gezählt haben.</p></div>
+    <div class="tile w"><h3>Fahrsituationen</h3><p>Spurwechsel, Abbiegen und Anfahren, jeweils mit eigenen Blickregeln.</p></div>
+    <div class="tile w"><h3>Auswertung</h3><p>Nach der Fahrt siehst du, wo du hingeschaut hast und was gefehlt hat.</p></div>
+  </div>
+</section>
+<section class="sec in"><h2>Die Doku zum Nachlesen</h2><p class="sub">Aufbau, Berechnung und Bewertung, so wie wir sie bauen.</p><div class="btns"><a class="btn" href="/docs/">Dokumentation öffnen</a></div></section>
+${teamSection(team, photos)}`;
+}
+
+export function appPage(shots) {
+  const cards = shots
+    .map((s) => {
+      const media = s.src
+        ? `<img src="${s.src}" alt="${esc(s.title)}" loading="lazy">`
+        : `<div class="ph" role="img" aria-label="Bild folgt">Bild folgt</div>`;
+      return `<figure class="shot">${media}<figcaption><b>${esc(s.title)}</b>${esc(s.text)}</figcaption></figure>`;
+    })
+    .join('');
+  return `<section class="in sec"><div class="tag"><b></b>Vorschau</div><h1 class="page-h">Die App</h1><p class="sub">So sieht der Simulator aus. Die Bilder kommen aus der laufenden App.</p><div class="shots">${cards}</div></section>
+<section class="in sec"><h2>Probier den Blick aus</h2><p class="sub">Bewege Maus oder Finger: ab 45° Kopfdrehung zählt ein Schulterblick.</p>${stageHtml}</section>`;
+}
+
+export function teamPage(team, photos) {
+  return teamSection(team, photos, 'Das Team', 'Wer am BFKVDM Simulator arbeitet.', 'h1');
+}
+
+export function docsPage({ doc, groups, toc, prev, next }) {
+  const side = groups
+    .map(
+      (g) =>
+        `<b>${esc(g.section)}</b>` +
+        g.items.map((d) => `<a href="${d.url}"${d.slug === doc.slug ? ' aria-current="page"' : ''}>${esc(d.title)}</a>`).join('')
+    )
+    .join('');
+  const tocHtml = toc.length
+    ? `<aside class="toc"><b>Auf dieser Seite</b>${toc.map((h) => `<a href="#${h.id}" class="l${h.level}">${esc(h.text)}</a>`).join('')}</aside>`
+    : '<aside class="toc"></aside>';
+  const pager =
+    `<div class="pager">${prev ? `<a href="${prev.url}">← ${esc(prev.title)}</a>` : '<span></span>'}${next ? `<a href="${next.url}">${esc(next.title)} →</a>` : '<span></span>'}</div>`;
+  return `<section class="in sec"><div class="docs">
+  <div class="dtop"><div class="search" id="search" hidden><input id="q" type="search" placeholder="Suchen in der Dokumentation …" aria-label="Dokumentation durchsuchen" autocomplete="off"><ul id="results" class="results" hidden></ul></div><span>Version ${SITE.version}</span></div>
+  <nav class="side" aria-label="Dokumentation">${side}</nav>
+  <article class="art-doc"><div class="crumb">${esc(doc.section)}</div><h1>${esc(doc.title)}</h1>${doc.html}${pager}</article>
+  ${tocHtml}
+</div></section>`;
+}

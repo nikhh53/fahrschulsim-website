@@ -1,0 +1,5 @@
+[
+  { "title": "Fahransicht", "text": "Die Simulation aus Sicht des Fahrers, mit Spiegeln und Straße.", "file": "" },
+  { "title": "Schulterblick", "text": "Die Kamera erkennt die Kopfdrehung, die App zeigt sie live an.", "file": "" },
+  { "title": "Auswertung", "text": "Nach jeder Fahrt: welche Blicke gezählt haben und welche fehlten.", "file": "" }
+]
