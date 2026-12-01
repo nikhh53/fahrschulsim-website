@@ -58,7 +58,7 @@ await cp(join(root, 'public'), dist, { recursive: true });
 
 async function assetVersion() {
   const hash = createHash('sha1');
-  for (const f of ['css/site.css', 'js/hero.js', 'js/docs.js', 'js/bg.js', 'img/logo.svg', 'img/favicon.svg']) hash.update(await readFile(join(root, 'public', f)));
+  for (const f of ['css/site.css', 'js/hero.js', 'js/docs.js', 'js/bg.js', 'img/hexadrive-logo.png', 'img/favicon.png']) hash.update(await readFile(join(root, 'public', f)));
   return hash.digest('hex').slice(0, 8);
 }
 assets.v = await assetVersion();

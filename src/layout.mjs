@@ -31,13 +31,13 @@ export function page({ title, description, path, body, scripts = [], calm = true
 <title>${esc(full)}</title>
 <meta name="description" content="${esc(description)}">
 <meta name="color-scheme" content="light">
-<link rel="icon" type="image/svg+xml" href="${a('/img/favicon.svg')}">
+<link rel="icon" type="image/png" href="${a('/img/favicon.png')}">
 <link rel="stylesheet" href="${a('/css/site.css')}">
 </head>
 <body data-bg-min="${calm ? '0.55' : '0'}">
 <div class="bg" aria-hidden="true"><div class="bg-img"></div><div class="bg-wash"></div></div>
 <header class="in nav">
-  <a class="logo" href="/" aria-label="${SITE.name}, Startseite"><img class="mark" src="${a('/img/logo.svg')}" width="38" height="38" alt=""><span class="word">HEXA<b>DRIVE</b></span></a>
+  <a class="logo" href="/" aria-label="${SITE.name}, Startseite"><img class="brand" src="${a('/img/hexadrive-logo.png')}" width="642" height="263" alt="${SITE.name}"></a>
   <nav aria-label="Hauptmenü"><ul>${nav}</ul></nav>
 </header>
 <main>
