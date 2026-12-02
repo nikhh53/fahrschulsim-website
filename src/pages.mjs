@@ -31,10 +31,6 @@ function storySection(story) {
   return `<section class="sec in story"><h2>Von der Idee zur App</h2><p class="sub">So ist Hexadrive entstanden.</p><ol class="steps">${steps}</ol></section>`;
 }
 
-function carCard() {
-  return `<section class="sec in"><div class="carcard"><img class="car" src="/img/auto.webp" width="1400" height="676" alt="Das Hexadrive-Fahrschulauto" loading="lazy"></div></section>`;
-}
-
 export function homePage(story) {
   return `<section class="in hero">
   <div class="intro">
@@ -51,7 +47,6 @@ export function homePage(story) {
     <article class="feat big"><svg class="ic" viewBox="0 0 48 48" aria-hidden="true"><path d="M7 41V7M7 41h35"/><path d="M13 32l9-9 6 6 12-14"/></svg><h3>Auswertung</h3><p>Nach der Fahrt siehst du, wo du hingeschaut hast und was gefehlt hat.</p></article>
   </div>
 </section>
-${carCard()}
 ${storySection(story)}`;
 }
 
