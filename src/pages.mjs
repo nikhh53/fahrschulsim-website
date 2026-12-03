@@ -22,9 +22,11 @@ export function teamSection(team, photos, heading = 'Das Team', sub = 'Sechs Per
 function storySection(story) {
   const steps = story
     .map((st) => {
-      const media = st.src
-        ? `<img src="${st.src}" alt="${esc(st.title)}" loading="lazy">`
-        : `<div class="ph" role="img" aria-label="Foto folgt">Foto folgt</div>`;
+      const [first, second] = st.srcs;
+      const pic = (src, cls = '') => `<img${cls} src="${src}" alt="${esc(st.title)}" loading="lazy">`;
+      let media = `<div class="ph" role="img" aria-label="Foto folgt">Foto folgt</div>`;
+      if (second) media = `<div class="pair">${pic(first, ' class="l"')}${pic(second, ' class="r"')}</div>`;
+      else if (first) media = pic(first);
       return `<li class="step"><div class="step-t"><h3>${esc(st.title)}</h3><p>${esc(st.text)}</p></div>${media}</li>`;
     })
     .join('');
