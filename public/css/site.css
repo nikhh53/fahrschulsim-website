@@ -106,7 +106,7 @@ a{color:inherit}
 .step-t{text-shadow:0 2px 18px rgba(0,0,0,.65)}
 .step-t h3{margin:12px 0 6px;font-size:clamp(20px,2.4vw,26px)}
 .step-t p{margin:0;color:var(--soft);max-width:44ch}
-.step img,.step .ph{border-radius:22px;aspect-ratio:16/9;box-shadow:var(--shadow2)}
+.step img,.step .ph{width:100%;object-fit:cover;border-radius:22px;aspect-ratio:16/9;box-shadow:var(--shadow2)}
 @media(max-width:720px){.step{grid-template-columns:1fr}.step:nth-child(even) .step-t{order:0}}
 
 .team{display:grid;grid-template-columns:repeat(3,1fr);gap:14px;list-style:none;margin:0;padding:0}
