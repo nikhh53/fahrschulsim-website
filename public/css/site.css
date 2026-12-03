@@ -106,7 +106,9 @@ a{color:inherit}
 .step-t{text-shadow:0 2px 18px rgba(0,0,0,.65)}
 .step-t h3{margin:12px 0 6px;font-size:clamp(20px,2.4vw,26px)}
 .step-t p{margin:0;color:var(--soft);max-width:44ch}
-.step>img,.step>.ph,.pair{width:min(100%,520px);aspect-ratio:16/10;justify-self:end}
+.step>img,.step>.ph,.pair{width:min(100%,600px);justify-self:end}
+.step>.ph,.pair{aspect-ratio:16/10}
+.step>img{height:auto}
 .step:nth-child(even)>img,.step:nth-child(even)>.ph,.step:nth-child(even) .pair{justify-self:start}
 .step>img,.step>.ph{object-fit:cover;border-radius:22px;box-shadow:var(--shadow2)}
 .pair{position:relative;filter:drop-shadow(0 14px 22px rgba(0,0,0,.45))}
