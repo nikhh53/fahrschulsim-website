@@ -56,9 +56,11 @@ async function appShots() {
 async function storySteps() {
   const steps = JSON.parse(await readFile(join(root, 'content/story.json'), 'utf8'));
   for (const st of steps) {
-    if (!st.file) { st.src = ''; continue; }
-    if (!(await exists(join(root, 'public/img/story', st.file)))) throw new Error(`Bild fehlt: public/img/story/${st.file}`);
-    st.src = `/img/story/${st.file}`;
+    st.srcs = [];
+    for (const f of st.files) {
+      if (!(await exists(join(root, 'public/img/story', f)))) throw new Error(`Bild fehlt: public/img/story/${f}`);
+      st.srcs.push(`/img/story/${f}`);
+    }
   }
   return steps;
 }

@@ -1,6 +1,24 @@
 [
-  { "title": "Die Idee", "text": "Wer Fahren lernt, soll auch das Schauen üben: Spiegelblick und Schulterblick. Daraus wurde die Idee für einen Fahrschulsimulator, der das erkennt.", "file": "" },
-  { "title": "Die Planung", "text": "Wir haben aufgeschrieben, was die App können soll, und die Aufgaben im Team verteilt.", "file": "planung.webp" },
-  { "title": "Der Bau", "text": "Kamera, Headtracking, Fahrsimulation und Bewertung entstehen Schritt für Schritt.", "file": "bau.webp" },
-  { "title": "Der Test", "text": "Wir fahren selbst Probe und verbessern, was sich noch nicht richtig anfühlt.", "file": "" }
+  {
+    "title": "Die Idee",
+    "text": "Wer Fahren lernt, soll auch das Schauen üben: Spiegelblick und Schulterblick. Daraus wurde die Idee für einen Fahrschulsimulator, der das erkennt.",
+    "files": []
+  },
+  {
+    "title": "Die Planung",
+    "text": "Wir haben aufgeschrieben, was die App können soll, und die Aufgaben im Team verteilt.",
+    "files": [
+      "planung.webp"
+    ]
+  },
+  {
+    "title": "Der Bau",
+    "text": "Kamera, Headtracking, Fahrsimulation und Bewertung entstehen Schritt für Schritt.",
+    "files": []
+  },
+  {
+    "title": "Der Test",
+    "text": "Wir fahren selbst Probe und verbessern, was sich noch nicht richtig anfühlt.",
+    "files": []
+  }
 ]
