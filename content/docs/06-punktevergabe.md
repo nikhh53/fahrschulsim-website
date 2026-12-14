@@ -1,19 +1,20 @@
 ---
 title: Punktevergabe
 section: Bewertung
-description: Wie aus den erkannten Blicken eine Punktzahl wird.
+description: Wie aus Fehlern und Blicken eine Punktzahl wird.
 ---
 
 ## Grundidee
 
-Jede Fahrsituation verlangt bestimmte Blicke. Für jeden Blick, der rechtzeitig erkannt wird, gibt es Punkte. Fehlt ein Blick, gibt es keine Punkte für diese Stelle.
+Jede Fahrsituation hat Anforderungen: richtig fahren und richtig schauen. Für jede erfüllte Anforderung gibt es Punkte, für Fehler gibt es Abzug oder keine Punkte an dieser Stelle. Die Punkte werden unter der Nummer des Fahrschülers gespeichert.
 
 ## Beispiel
 
-| Situation | Verlangter Blick | Punkte |
+| Situation | Anforderung | Punkte |
 | --- | --- | --- |
-| Spurwechsel links | Spiegel, dann Schulterblick links | 2 |
-| Abbiegen rechts | Spiegel, dann Schulterblick rechts | 2 |
+| Kreuzung rechts vor links | Rechtzeitig bremsen, Vorfahrt achten | 2 |
+| Folgefahrt | Sicherheitsabstand halten | 1 |
+| Spurwechsel links | Blinken, Spiegel, dann Schulterblick links | 2 |
 | Anfahren | Schulterblick links | 1 |
 
 > Beispielwerte. Die Punkte und Situationen legt das Team fest.

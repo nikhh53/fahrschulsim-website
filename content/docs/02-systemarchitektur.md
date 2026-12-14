@@ -8,13 +8,15 @@ description: Die Bausteine des Simulators und wie sie zusammenarbeiten.
 
 | Baustein | Aufgabe | Verantwortlich |
 | --- | --- | --- |
+| Simulation | Straße, Fahrzeug, Verkehr, Wetter und Tageszeit darstellen | offen |
+| Fehlertraining | Übungssituationen bereitstellen und Fehler erkennen | offen |
 | Tracking | Kamerabild lesen und Kopfwinkel berechnen | offen |
-| Simulation | Straße, Fahrzeug und Verkehr darstellen | offen |
-| Bewertung | Blicke gegen Fahrsituationen prüfen | offen |
-| Auswertung | Ergebnis nach der Fahrt anzeigen | offen |
+| Bewertung | Fahrverhalten und Blicke gegen die Situation prüfen | offen |
+| Fahrschüler-Datenbank | Nummer, Name und Ergebnisse der Fahrten speichern | offen |
+| Menü und Auswertung | Auswahl vor der Fahrt, Ergebnis danach | offen |
 
 ## Datenfluss
 
-Das Tracking liefert mehrmals pro Sekunde den aktuellen Kopfwinkel. Die Simulation meldet, in welcher Fahrsituation sich das Fahrzeug befindet, zum Beispiel Spurwechsel oder Abbiegen. Die Bewertung verbindet beides und speichert das Ergebnis für die Auswertung.
+Die Simulation meldet laufend, was passiert: Geschwindigkeit, Abstand, Spurlage und die aktuelle Fahrsituation, zum Beispiel Spurwechsel oder Abbiegen. Das Tracking liefert mehrmals pro Sekunde den Kopfwinkel. Die Bewertung verbindet beides, erkennt Fehler und speichert sie unter der Nummer des Fahrschülers. Die Auswertung liest diese Daten wieder aus.
 
-> Offen: Programmiersprache, Spiel-Engine und Kamera-Bibliothek. Das Team trägt die Entscheidung hier ein.
+> Offen: Programmiersprache und Kamera-Bibliothek. Das Team trägt die Entscheidung hier ein.

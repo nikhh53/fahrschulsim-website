@@ -1,7 +1,7 @@
 [
   {
     "title": "Die Idee",
-    "text": "Wer Fahren lernt, soll auch das Schauen üben: Spiegelblick und Schulterblick. Daraus wurde die Idee für einen Fahrschulsimulator, der das erkennt.",
+    "text": "Viele Fahrschüler machen in der Prüfung dieselben Fehler. Daraus wurde die Idee für einen Fahrschulsimulator, in dem man genau diese Situationen gezielt üben kann.",
     "files": []
   },
   {
@@ -13,12 +13,16 @@
   },
   {
     "title": "Der Bau",
-    "text": "Kamera, Headtracking, Fahrsimulation und Bewertung entstehen Schritt für Schritt.",
-    "files": []
+    "text": "Fahrzeuge, Strecken, Wetter und Auswertung entstehen Schritt für Schritt. Dazu kommt die Kamera für die Blickkontrolle.",
+    "files": [
+      "bau-simulator-aufbau.webp"
+    ]
   },
   {
     "title": "Der Test",
-    "text": "Wir fahren selbst Probe und verbessern, was sich noch nicht richtig anfühlt.",
-    "files": []
+    "text": "Wir fahren selbst Probe am Simulator und verbessern, was sich noch nicht richtig anfühlt.",
+    "files": [
+      "test-simulator-probefahrt.webp"
+    ]
   }
 ]
