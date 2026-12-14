@@ -12,11 +12,19 @@
     ]
   },
   {
-    "title": "Der Bau",
+    "title": "Der Aufbau",
+    "text": "Lenkrad, Pedale und Schalter sind angekommen. Wir bauen das Rig mit drei Monitoren auf.",
+    "files": [
+      "bau-auspacken.webp",
+      "bau-rig.webp"
+    ]
+  },
+  {
+    "title": "Die Programmierung",
     "text": "Fahrzeuge, Strecken, Wetter und Auswertung entstehen Schritt für Schritt. Dazu kommt die Kamera für die Blickkontrolle.",
     "files": [
-      "bau-simulator-aufbau.webp",
-      "bau-simulator-programmierung.webp"
+      "programmierung-sim.webp",
+      "programmierung-monitore.webp"
     ]
   },
   {
