@@ -15,14 +15,13 @@
     "title": "Der Bau",
     "text": "Fahrzeuge, Strecken, Wetter und Auswertung entstehen Schritt für Schritt. Dazu kommt die Kamera für die Blickkontrolle.",
     "files": [
-      "bau-simulator-aufbau.webp"
+      "bau-simulator-aufbau.webp",
+      "bau-simulator-programmierung.webp"
     ]
   },
   {
     "title": "Der Test",
-    "text": "Wir fahren selbst Probe am Simulator und verbessern, was sich noch nicht richtig anfühlt.",
-    "files": [
-      "test-simulator-probefahrt.webp"
-    ]
+    "text": "Sobald der Simulator läuft, fahren wir selbst Probe und verbessern, was sich noch nicht richtig anfühlt.",
+    "files": []
   }
 ]
