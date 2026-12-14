@@ -36,17 +36,17 @@ function storySection(story) {
 export function homePage(story) {
   return `<section class="in hero">
   <div class="intro">
-    <h1>Schau hin. <span class="g">Fahr sicher.</span></h1>
-    <p class="lead">Die Kamera erkennt, wohin du schaust. Die App prüft Spiegelblick und Schulterblick und bewertet jede Fahrt.</p>
+    <h1>Übe die Fehler. <span class="g">Fahr sicher.</span></h1>
+    <p class="lead">Hexadrive ist ein Fahrschulsimulator mit Lenkrad und Pedalen. Du übst gezielt die Situationen, in denen viele Fahrschüler Fehler machen, und siehst nach jeder Fahrt, woran du arbeiten solltest.</p>
     <div class="btns"><a class="btn" href="/app/">App ansehen</a><a class="btn s" href="/docs/">Technische Dokumentation</a></div>
   </div>
 </section>
-<section class="sec in feats"><h2>Was die App kann</h2><p class="sub">Vom Kamerabild bis zur Bewertung in einer Fahrt.</p>
+<section class="sec in feats"><h2>Was die App kann</h2><p class="sub">Fahren üben, Fehler erkennen, gezielt besser werden.</p>
   <div class="feat-grid">
-    <article class="feat big"><svg class="ic" viewBox="0 0 48 48" aria-hidden="true"><rect x="5" y="14" width="38" height="25" rx="5"/><circle cx="24" cy="26.5" r="7.5"/><path d="M17 14l3-5h8l3 5"/></svg><h3>Headtracking per Kamera</h3><p>Aus dem Kamerabild wird der Kopfwinkel berechnet. Das reicht für Spiegel, Schulterblick und die Blickrichtung beim Abbiegen.</p></article>
-    <article class="feat"><svg class="ic" viewBox="0 0 48 48" aria-hidden="true"><path d="M8 40h32M8 40L38 14"/><path d="M18 40a10 10 0 0 0-3.3-7.4"/></svg><h3>Bewertung</h3><p>Jede Fahrt bekommt Punkte für die Blicke, die gezählt haben.</p></article>
-    <article class="feat"><svg class="ic" viewBox="0 0 48 48" aria-hidden="true"><path d="M17 42L21 6M31 42L27 6"/><path d="M24 10v6M24 22v6M24 34v6"/></svg><h3>Fahrsituationen</h3><p>Spurwechsel, Abbiegen und Anfahren, jeweils mit eigenen Blickregeln.</p></article>
-    <article class="feat big"><svg class="ic" viewBox="0 0 48 48" aria-hidden="true"><path d="M7 41V7M7 41h35"/><path d="M13 32l9-9 6 6 12-14"/></svg><h3>Auswertung</h3><p>Nach der Fahrt siehst du, wo du hingeschaut hast und was gefehlt hat.</p></article>
+    <article class="feat big"><svg class="ic" viewBox="0 0 48 48" aria-hidden="true"><rect x="5" y="14" width="38" height="25" rx="5"/><circle cx="24" cy="26.5" r="7.5"/><path d="M17 14l3-5h8l3 5"/></svg><h3>Fahrsimulation</h3><p>Du fährst aus der Fahrersicht, mit Lenkrad, Pedalen, Verkehr und wechselndem Wetter und Tageszeit.</p></article>
+    <article class="feat"><svg class="ic" viewBox="0 0 48 48" aria-hidden="true"><path d="M8 40h32M8 40L38 14"/><path d="M18 40a10 10 0 0 0-3.3-7.4"/></svg><h3>Gezieltes Fehlertraining</h3><p>Du wählst eine Situation, in der oft Fehler passieren, und übst sie so lange, bis sie sitzt.</p></article>
+    <article class="feat"><svg class="ic" viewBox="0 0 48 48" aria-hidden="true"><path d="M17 42L21 6M31 42L27 6"/><path d="M24 10v6M24 22v6M24 34v6"/></svg><h3>Blickkontrolle per Kamera</h3><p>Eine Kamera erkennt die Kopfdrehung. So zählen auch Spiegelblick und Schulterblick, ohne dass ein Fahrlehrer danebensitzt.</p></article>
+    <article class="feat big"><svg class="ic" viewBox="0 0 48 48" aria-hidden="true"><path d="M7 41V7M7 41h35"/><path d="M13 32l9-9 6 6 12-14"/></svg><h3>Auswertung und Fortschritt</h3><p>Jeder Fahrschüler hat eine Nummer. Nach jeder Fahrt siehst du deine Fehler und über mehrere Fahrten, ob du besser wirst.</p></article>
   </div>
 </section>
 ${storySection(story)}`;
